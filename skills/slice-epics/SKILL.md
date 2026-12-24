@@ -10,6 +10,7 @@ An epic is a **vertical slice**: a piece of the product a user can actually use 
 ## Inputs
 
 - **The spec.** Read all of it before slicing. Note every requirement, screen, flow, rule, edge case and acceptance criterion, with where it lives (section number or heading), because the coverage check at the end needs them.
+- **The design.** If there are mockups or a design file, note which screens and components it shows; every screen in the design belongs to an epic.
 - **What already exists.** If there is a codebase or a backlog, look at it: work already done or already ticketed is not part of any new epic, but an epic may build on it. Say what you found.
 - **Conventions.** If the project already has epics (an `EPICS.md`, a tracker), match its numbering, naming and file layout.
 

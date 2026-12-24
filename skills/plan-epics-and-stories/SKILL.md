@@ -14,7 +14,7 @@ Load each one when you reach its step (with the Skill tool, or by reading `../sl
 
 ## 1. Look before you slice
 
-- Read the whole spec.
+- Read the whole spec, and look at the design (Figma file, mockups) if there is one: which screens exist and which UI components repeat across them.
 - Look at the code and the existing backlog (tracker, `EPICS.md`, `stories/`). Work that is done or already ticketed is not planned again; list what you found, so the user can correct you.
 - Match the project's conventions: IDs, file layout, language, the spec's names.
 
@@ -29,9 +29,10 @@ Follow **slice-epics**. Write `EPICS.md` (or the location the project uses).
 Follow **write-story** for each epic, in epic order, so a story can depend on stories of earlier epics.
 
 - **Order inside an epic:** the first story is the thinnest version of the epic's slice that works end to end; the others thicken it. A story depends only on stories before it.
+- **Shared components first:** when the design repeats a component across screens (a header, a button with states, a card), give it its own story before the first screen that uses it, and have the screen stories use it by name.
 - **IDs:** the epic's ID plus a number, e.g. `E02-03`, unless the project numbers differently.
 - **Files:** one file per story, `stories/<epic-id>-<epic-slug>/<story-id>-<story-slug>.md`, unless the project lays them out differently.
-- **Many epics:** epics can be written in parallel (for example one subagent each) once the epic list is fixed. Give each writer the spec, the epic list, the stories of earlier epics and the write-story skill, and do step 4 yourself afterwards.
+- **Many epics:** epics can be written in parallel (for example one subagent each) once the epic list is fixed. Give each writer the spec, the design links, the epic list, the stories of earlier epics (or the names they define) and the write-story skill, and do step 4 yourself afterwards.
 
 ## 4. Check the whole backlog
 

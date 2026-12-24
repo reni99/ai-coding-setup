@@ -11,6 +11,7 @@ A story is one change a developer or a coding agent can finish in a single pull 
 
 - **What it delivers:** an epic, a requirement, a bug, or a story to split.
 - **The spec and the code.** Read the parts of the spec the story touches, and look at the code it will change: real file, type and function names make the What to do concrete, and the existing code tells you how big the change really is.
+- **The design.** When there are mockups or a design file (Figma, HTML mockups), find the frames the story implements, read their exact copy and states, and link them from the story.
 - **Conventions.** Match the project's story numbering, file layout and terms (a glossary, the spec's names for screens and rules).
 
 ## The format
@@ -20,7 +21,7 @@ Every story has a title and exactly these four sections, in this order:
 ```markdown
 # <ID> — <What changes for the user, as a short phrase>
 
-**Epic:** <epic ID and name> · **Depends on:** <story IDs, or "nothing">
+**Epic:** <epic ID and name> · **Depends on:** <story IDs, or "nothing"> · **Design:** <links to the frames it implements, if there is a design>
 
 <One sentence: As a <role>, I want <capability>, so that <benefit>.>
 
@@ -45,7 +46,7 @@ Every story has a title and exactly these four sections, in this order:
 - <What a reader might expect here but isn't: name the story or epic that does it, or say it's not planned.>
 ```
 
-The line under the title (epic, dependencies) is bookkeeping, not a section; keep it to one line.
+The line under the title (epic, dependencies, design links) is bookkeeping, not a section; keep it to one line.
 
 ### The intro
 
@@ -84,7 +85,8 @@ A quick way to estimate: list the files the change touches and give each a rough
 2. **By rule or variant:** the basic rule first, then each extra rule or option as its own story.
 3. **Happy path first, unhappy paths after:** the working flow, then empty states, errors and limits.
 4. **By data:** one kind of input first (one dialect, one file type), then the others.
-5. **Logic before presentation**, only when each half can be tested and merged on its own: the rules with their tests, then the screen that shows them. Avoid splits where the first story is dead code until the second lands.
+5. **A reusable UI component on its own:** a button, card or header with all its states, accessibility and previews, before the screen stories that use it. Do this when the component is shared by several screens or would push a screen story over the limit; its acceptance criteria describe the component's states, not a screen.
+6. **Logic before presentation**, only when each half can be tested and merged on its own: the rules with their tests, then the screen that shows them. Avoid splits where the first story is dead code until the second lands.
 
 Each part must still be a complete story on its own: it builds, its tests pass, and it leaves the product working. Never split into "write the code" and "write the tests".
 
