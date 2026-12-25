@@ -67,6 +67,10 @@ Each scenario checks one behaviour, in **Given / When / Then**:
 
 - **Given** sets up a concrete state ("a Berndeutsch catalog with 3 valid words"), **When** is a single action, **Then** is something a test or a person can observe: what the screen shows, what an API returns, what a file contains, what a command prints. "Then it works" or "Then the code is clean" is not a criterion.
 - Cover the happy path first, then the unhappy paths and edges the spec names: empty input, too few items, a repeated tap, a failure from a dependency.
+- Give every action that opens a screen, starts work that finishes later (loading, saving, a request) or replaces what's on screen a scenario for each of these timings that applies. Agents build and test exactly the scenarios they're given, so a timing that isn't written down usually ends up as a bug.
+  - **Twice:** the action comes again before the first one has finished ("**When** Los geht's is tapped twice while the questions load, **Then** one game opens").
+  - **Too late:** the result arrives after the user has left the screen that asked for it ("**Given** the group went back to Home while the questions loaded, **When** they arrive, **Then** no game opens").
+  - **Coming back:** the screen underneath still shows what the user chose when they return to it ("**When** the group goes back from the summary, **Then** Setup still has Zürideutsch selected").
 - Use concrete values. They become the test data.
 - Write criteria the story itself can satisfy. If a scenario needs a later story's work, it belongs to that story.
 - Usually 3 to 8 scenarios. More than about 10 is a sign the story is too big.
@@ -95,6 +99,7 @@ Each part must still be a complete story on its own: it builds, its tests pass, 
 - The intro is one sentence starting "As a".
 - Every What to do bullet is an imperative task, and the tests are among them.
 - Every acceptance scenario has Given, When and Then, with an observable Then.
+- Every action that opens a screen, starts later work or replaces the screen has its twice, too-late and coming-back scenarios, where they apply.
 - Out of scope names where the excluded things go.
 - The estimate is at most about 500 lines. Say what the estimate was when you hand the story over, in one line, outside the story itself.
 - Dependencies point only at stories that come earlier.
