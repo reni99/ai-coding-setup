@@ -12,6 +12,7 @@ A story is one change a developer or a coding agent can finish in a single pull 
 - **What it delivers:** an epic, a requirement, a bug, or a story to split.
 - **The spec and the code.** Read the parts of the spec the story touches, and look at the code it will change: real file, type and function names make the What to do concrete, and the existing code tells you how big the change really is.
 - **The design.** When there are mockups or a design file (Figma, HTML mockups), find the frames the story implements, read their exact copy and states, and link them from the story.
+- **The platform.** Before turning a mockup's header, back button, toolbar, dialog or sheet into custom views, check whether the platform has a standard element for it (on iOS: the navigation bar's title and back button, toolbar items, `confirmationDialog`, sheet toolbars). Write the story with the standard element, styled to the design, and keep custom drawing for content the platform can't show. Mockups often draw what the system would draw anyway.
 - **Conventions.** Match the project's story numbering, file layout and terms (a glossary, the spec's names for screens and rules).
 
 ## The format
